@@ -2,5 +2,40 @@
 name = "dnsrecon-rs"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "DNS enumeration tool with dnsrecon's options and output: standard records, zone transfers, brute force, reverse sweeps and NSEC zone walking."
+authors = ["Rangertaha"]
+readme = "README.md"
+repository = "https://github.com/rangertaha/dnsrecon-rs"
+homepage = "https://rangertaha.github.io/dnsrecon-rs/"
+documentation = "https://docs.rs/dnsrecon-rs"
+keywords = ["dns", "dnsrecon", "enumeration", "axfr", "dnssec"]
+categories = ["command-line-utilities", "network-programming"]
+exclude = ["docs/", "scripts/", ".github/"]
+
+[lib]
+name = "dnsrecon_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dnsrecon-rs"
+path = "src/main.rs"
 
 [dependencies]
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+clap_mangen = "0.3"
+hickory-proto = { version = "0.26", default-features = false, features = ["std", "dnssec-ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde_json = "1"
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+
+[dev-dependencies]
+assert_cmd = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
