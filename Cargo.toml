@@ -2,5 +2,70 @@
 name = "dnsrecon-rs"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "DNS enumeration tool with dnsrecon's options and output: standard records, zone transfers, brute force, reverse sweeps and NSEC zone walking."
+authors = ["Rangertaha"]
+readme = "README.md"
+repository = "https://github.com/rangertaha/dnsrecon-rs"
+homepage = "https://rangertaha.github.io/dnsrecon-rs/"
+documentation = "https://docs.rs/dnsrecon-rs"
+keywords = ["dns", "dnsrecon", "enumeration", "axfr", "dnssec"]
+categories = ["command-line-utilities", "network-programming"]
+exclude = ["docs/", "scripts/", ".github/"]
+
+[lib]
+name = "dnsrecon_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dnsrecon-rs"
+path = "src/main.rs"
 
 [dependencies]
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+clap_mangen = "0.3"
+hickory-proto = { version = "0.26", default-features = false, features = ["std", "dnssec-ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde_json = "1"
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+
+[dev-dependencies]
+assert_cmd = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[package.metadata.deb]
+maintainer = "Rangertaha"
+copyright = "2026 Rangertaha"
+license-file = ["LICENSE", "0"]
+section = "net"
+priority = "optional"
+depends = ""
+extended-description = "DNS enumeration with dnsrecon's options and output: standard records (SOA, NS with version and recursion checks, MX, A, AAAA, TXT, SPF, DMARC, DKIM, CAA, SRV), zone transfer checks against every name server, subdomain brute force with wildcard detection, reverse lookups over ranges, NSEC zone walking with NSEC3 detection, crt.sh lookups and cache snooping. Saves JSON, XML and CSV. For auditing DNS you own or are allowed to test."
+assets = [
+    ["target/release/dnsrecon-rs", "usr/bin/", "755"],
+    ["README.md", "usr/share/doc/dnsrecon-rs/README.md", "644"],
+    ["LICENSE", "usr/share/doc/dnsrecon-rs/LICENSE", "644"],
+    ["data/namelist.txt", "usr/share/dnsrecon-rs/namelist.txt", "644"],
+    ["target/dist/dnsrecon-rs.1", "usr/share/man/man1/dnsrecon-rs.1", "644"],
+    ["target/dist/dnsrecon-rs.bash", "usr/share/bash-completion/completions/dnsrecon-rs", "644"],
+    ["target/dist/_dnsrecon-rs", "usr/share/zsh/vendor-completions/_dnsrecon-rs", "644"],
+    ["target/dist/dnsrecon-rs.fish", "usr/share/fish/vendor_completions.d/dnsrecon-rs.fish", "644"],
+]
+
+[package.metadata.generate-rpm]
+assets = [
+    { source = "target/release/dnsrecon-rs", dest = "/usr/bin/dnsrecon-rs", mode = "755" },
+    { source = "README.md", dest = "/usr/share/doc/dnsrecon-rs/README.md", mode = "644" },
+    { source = "LICENSE", dest = "/usr/share/doc/dnsrecon-rs/LICENSE", mode = "644" },
+    { source = "data/namelist.txt", dest = "/usr/share/dnsrecon-rs/namelist.txt", mode = "644" },
+    { source = "target/dist/dnsrecon-rs.1", dest = "/usr/share/man/man1/dnsrecon-rs.1", mode = "644" },
+    { source = "target/dist/dnsrecon-rs.bash", dest = "/usr/share/bash-completion/completions/dnsrecon-rs", mode = "644" },
+    { source = "target/dist/_dnsrecon-rs", dest = "/usr/share/zsh/site-functions/_dnsrecon-rs", mode = "644" },
+    { source = "target/dist/dnsrecon-rs.fish", dest = "/usr/share/fish/vendor_completions.d/dnsrecon-rs.fish", mode = "644" },
+]
