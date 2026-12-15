@@ -23,9 +23,13 @@
 //! ```
 
 pub mod client;
+pub mod crt;
 pub mod output;
 pub mod parallel;
 pub mod range;
+pub mod srv;
+pub mod wildcard;
+pub mod zonewalk;
 
 use std::fmt;
 use std::io;
