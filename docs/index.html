@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dnsrecon-rs</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+  code, pre { font-family: ui-monospace, monospace; }
+  pre { background: #f4f4f4; padding: 0.8rem; overflow-x: auto; border-radius: 4px; }
+  img { max-width: 100%; border-radius: 6px; }
+  .badges img { height: 20px; vertical-align: middle; margin: 2px; border-radius: 0; }
+  table { border-collapse: collapse; }
+  td { padding: 4px; vertical-align: top; }
+  h2 { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>dnsrecon-rs</h1>
+<p class="badges">
+<a href="https://github.com/rangertaha/dnsrecon-rs/actions/workflows/release.yml"><img src="https://github.com/rangertaha/dnsrecon-rs/actions/workflows/release.yml/badge.svg" alt="Build"></a>
+<a href="https://rangertaha.github.io/dnsrecon-rs/"><img src="https://img.shields.io/endpoint?url=https://rangertaha.github.io/dnsrecon-rs/coverage.json" alt="Coverage"></a>
+<a href="https://github.com/rangertaha/dnsrecon-rs/releases/latest"><img src="https://img.shields.io/github/v/release/rangertaha/dnsrecon-rs" alt="Release"></a>
+<a href="https://crates.io/crates/dnsrecon-rs"><img src="https://img.shields.io/crates/v/dnsrecon-rs.svg" alt="crates.io"></a>
+<a href="https://rangertaha.github.io/dnsrecon-rs/"><img src="https://img.shields.io/badge/docs-site-blue.svg" alt="Docs"></a>
+<a href="https://github.com/rangertaha/dnsrecon-rs/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+<a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/rust-1.88%2B-orange.svg" alt="Rust 1.88+"></a>
+<a href="https://deps.rs/repo/github/rangertaha/dnsrecon-rs"><img src="https://deps.rs/repo/github/rangertaha/dnsrecon-rs/status.svg" alt="Dependencies"></a>
+<a href="https://github.com/rangertaha/dnsrecon-rs/releases"><img src="https://img.shields.io/github/downloads/rangertaha/dnsrecon-rs/total" alt="Downloads"></a>
+<a href="https://github.com/rangertaha/dnsrecon-rs/stargazers"><img src="https://img.shields.io/github/stars/rangertaha/dnsrecon-rs" alt="Stars"></a>
+</p>
+
+<p>A Rust rewrite of dnsrecon. It takes dnsrecon's options, prints the same
+status lines and saves the same JSON, XML and CSV files: standard records,
+zone transfer checks against every name server, subdomain brute force with
+wildcard detection, SRV records, reverse lookups over ranges, NSEC zone
+walking with NSEC3 detection, crt.sh lookups and cache snooping.</p>
+
+<p>It is for auditing DNS you own or are allowed to test. Do not point it at
+domains or name servers you have no permission to test.</p>
+
+<img src="images/usage.png" alt="dnsrecon-rs standard enumeration">
+
+<h2>Install</h2>
+<p>From the <a href="https://github.com/rangertaha/dnsrecon-rs/releases">Releases</a> page, for x86_64 or aarch64 (static binaries):</p>
+<pre>sudo dpkg -i dnsrecon-rs_0.1.0-1_amd64.deb      # or _arm64.deb
+sudo rpm -i dnsrecon-rs-0.1.0-1.x86_64.rpm      # or .aarch64.rpm</pre>
+<p>From crates.io or source:</p>
+<pre>cargo install dnsrecon-rs
+# or
+git clone https://github.com/rangertaha/dnsrecon-rs &amp;&amp; cd dnsrecon-rs &amp;&amp; cargo build --release</pre>
+
+<h2>Usage</h2>
+<pre>$ dnsrecon-rs -d example.com                    # std: SOA, NS, MX, A, AAAA, TXT, CAA, SRV
+$ dnsrecon-rs -d example.com -a -z              # plus a zone transfer and a zone walk
+$ dnsrecon-rs -d zonetransfer.me -t axfr
+$ dnsrecon-rs -d example.com -t brt -D words.txt -f
+$ dnsrecon-rs -r 192.0.2.0/24 -n 192.0.2.53
+$ dnsrecon-rs -d example.com -t zonewalk --nsec3-hashes
+$ dnsrecon-rs -d example.com -t crt
+$ dnsrecon-rs -d example.com -t std,srv -j results.json</pre>
+
+<p>Walking an NSEC chain:</p>
+<img src="images/zonewalk.png" alt="dnsrecon-rs -t zonewalk">
+
+<h2>Compared with dnsrecon</h2>
+<p>The comparison script runs dnsrecon 1.2.0 and dnsrecon-rs against the test
+suite's mock DNS server and compares the records each one saves. 6 of 14 cases
+are the same; in the others dnsrecon-rs finds everything dnsrecon finds and more
+(CAA and DKIM records, whole zone walks, every record of a zone transfer), and
+usage errors exit 2 instead of 1. The tld, bing and yand types, whois and SQLite
+output are not supported yet.</p>
+<table><tr>
+<td><strong>dnsrecon-rs</strong><br><img src="images/compare-dnsrecon-rs.png" alt="dnsrecon-rs"></td>
+<td><strong>dnsrecon</strong><br><img src="images/compare-dnsrecon.png" alt="dnsrecon"></td>
+</tr></table>
+
+<p>The source, CHANGELOG and contributing notes are on
+<a href="https://github.com/rangertaha/dnsrecon-rs">GitHub</a>.</p>
+</body>
+</html>
