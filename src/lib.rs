@@ -22,11 +22,13 @@
 //! }
 //! ```
 
+pub mod cli;
 pub mod client;
 pub mod crt;
 pub mod output;
 pub mod parallel;
 pub mod range;
+pub mod recon;
 pub mod srv;
 pub mod wildcard;
 pub mod zonewalk;
