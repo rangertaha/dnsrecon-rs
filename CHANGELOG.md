@@ -46,5 +46,5 @@ All notable changes to this project are kept here. The format follows
 - .deb, .rpm and tarballs for x86_64 and aarch64, all with a static musl
   binary, a man page, bash, zsh and fish completions and the wordlist.
 
-[Unreleased]: https://github.com/rangertaha/dnsrecon-rs/commits/main
-[0.1.0]: https://crates.io/crates/dnsrecon-rs/0.1.0
+[Unreleased]: https://github.com/rangertaha/dnsrecon-rs/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/rangertaha/dnsrecon-rs/releases/tag/v0.1.0
