@@ -3,7 +3,7 @@
 [![Build](https://github.com/rangertaha/dnsrecon-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/dnsrecon-rs/actions/workflows/release.yml)
 [![Release](https://img.shields.io/github/v/release/rangertaha/dnsrecon-rs)](https://github.com/rangertaha/dnsrecon-rs/releases/latest)
 [![crates.io](https://img.shields.io/crates/v/dnsrecon-rs.svg)](https://crates.io/crates/dnsrecon-rs)
-[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/)
+[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](https://rangertaha.github.io/dnsrecon-rs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
 [![Dependencies](https://deps.rs/repo/github/rangertaha/dnsrecon-rs/status.svg)](https://deps.rs/repo/github/rangertaha/dnsrecon-rs)
@@ -252,10 +252,10 @@ Other differences:
 
 ## Documentation
 
-The docs site at https://rangertaha.github.io/dnsrecon-rs/ goes live once
-Pages publishes from a version tag. The library API (the query layer, range
+The docs site is at
+https://rangertaha.github.io/dnsrecon-rs/. The library API (the query layer, range
 parsing, wildcard detection and zone walking) is documented on
-[docs.rs](https://docs.rs/dnsrecon-rs) once the crate is published. See also
+[docs.rs](https://docs.rs/dnsrecon-rs). See also
 [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the
 [CHANGELOG](CHANGELOG.md).
 
